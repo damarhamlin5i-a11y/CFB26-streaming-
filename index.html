@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>V7Clips - CUFL Hub</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0f1f14;
+  color:white;
+  text-align:center;
+}
+header {
+  background:#1fa45b;
+  padding:20px;
+  font-size:28px;
+  font-weight:bold;
+}
+button {
+  padding:10px 15px;
+  background:#1fa45b;
+  border:none;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+  margin:5px;
+  font-size:16px;
+}
+input {
+  width:80%;
+  padding:8px;
+  margin:5px;
+  border-radius:5px;
+  border:none;
+  font-size:16px;
+}
+.container {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  padding:20px;
+}
+.stream-box {
+  background:#111;
+  border:3px solid #1fa45b;
+  min-height:140px;
+  border-radius:8px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition: transform 0.2s;
+}
+.stream-box:hover {
+  transform: scale(1.05);
+}
+footer {
+  margin:20px;
+  opacity:0.7;
+}
+.dot {
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:5px;
+}
+.user a {
+  color:#7CFF7C; /* Brighter green */
+  text-decoration:none;
+  font-weight:bold;
+  font-size:20px; /* Bigger font size */
+}
+.user-container {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 0;
+  border-bottom:1px solid #1fa45b;
+}
+</style>
+</head>
+<body>
+
+<header>V7Clips - CUFL League Hub</header>
+
+<h2>Multi-Stream Dashboard</h2>
+<input id="u1" placeholder="Stream 1 URL">
+<input id="u2" placeholder="Stream 2 URL">
+<input id="u3" placeholder="Stream 3 URL">
+<input id="u4" placeholder="Stream 4 URL">
+<br>
+<button onclick="loadStreams()">Load Streams</button>
+
+<div class="container">
+  <div class="stream-box" id="s1">Stream 1</div>
+  <div class="stream-box" id="s2">Stream 2</div>
+  <div class="stream-box" id="s3">Stream 3</div>
+  <div class="stream-box" id="s4">Stream 4</div>
+</div>
+
+<!-- CUFL Dropdown Sections at bottom -->
+<div style="max-width:600px;margin:20px auto;">
+  <!-- Dropdown 1 -->
+  <button id="cuflToggle1" onclick="toggleCUFL('1')" style="width:100%;text-align:left;">CUFL League ▼</button>
+  <div id="cuflDropdown1" style="display:none;background:#111;border:2px solid #1fa45b;border-radius:8px;padding:10px;">
+    <input type="text" id="searchUser1" placeholder="Search streamer..." onkeyup="filterUsers('1')" style="width:95%;margin-bottom:10px;padding:5px;border-radius:5px;border:none;font-size:16px;">
+    <div id="userList1"></div>
+  </div>
+
+  <!-- Dropdown 2 -->
+  <button id="cuflToggle2" onclick="toggleCUFL('2')" style="width:100%;text-align:left;">Custom Section 2 ▼</button>
+  <div id="cuflDropdown2" style="display:none;background:#111;border:2px solid #1fa45b;border-radius:8px;padding:10px;">
+    <input type="text" id="searchUser2" placeholder="Search..." onkeyup="filterUsers('2')" style="width:95%;margin-bottom:10px;padding:5px;border-radius:5px;border:none;font-size:16px;">
+    <div id="userList2"></div>
+  </div>
+
+  <!-- Dropdown 3 -->
+  <button id="cuflToggle3" onclick="toggleCUFL('3')" style="width:100%;text-align:left;">Custom Section 3 ▼</button>
+  <div id="cuflDropdown3" style="display:none;background:#111;border:2px solid #1fa45b;border-radius:8px;padding:10px;">
+    <input type="text" id="searchUser3" placeholder="Search..." onkeyup="filterUsers('3')" style="width:95%;margin-bottom:10px;padding:5px;border-radius:5px;border:none;font-size:16px;">
+    <div id="userList3"></div>
+  </div>
+
+  <!-- Dropdown 4 -->
+  <button id="cuflToggle4" onclick="toggleCUFL('4')" style="width:100%;text-align:left;">Custom Section 4 ▼</button>
+  <div id="cuflDropdown4" style="display:none;background:#111;border:2px solid #1fa45b;border-radius:8px;padding:10px;">
+    <input type="text" id="searchUser4" placeholder="Search..." onkeyup="filterUsers('4')" style="width:95%;margin-bottom:10px;padding:5px;border-radius:5px;border:none;font-size:16px;">
+    <div id="userList4"></div>
+  </div>
+</div>
+
+<footer>V7Clips © 2026</footer>
+
+<script>
+// Multi-stream dashboard
+function loadStreams() {
+  for(let i=1;i<=4;i++){
+    let url=document.getElementById("u"+i).value;
+    let box=document.getElementById("s"+i);
+    if(url){
+      let icon="";
+      if(url.includes("twitch")) icon="🟪 Twitch";
+      else if(url.includes("youtube")) icon="🔴 YouTube";
+      box.innerHTML=`<div>${icon}</div><button onclick="window.open('${url}','_blank')">Watch</button>`;
+    } else {
+      box.innerHTML="Stream "+i;
+    }
+  }
+}
+
+// Users arrays for each section
+const users1=[
+  {name:"lasttru_king", platform:"youtube", url:"https://youtube.com/@lasttru_king", live:true},
+  {name:"jezmar2580", platform:"youtube", url:"https://youtube.com/@jezmar2580", live:false},
+  {name:"all_hail_zeuss", platform:"twitch", url:"https://twitch.tv/all_hail_zeuss", live:true},
+  {name:"mezy912", platform:"twitch", url:"https://twitch.tv/mezy912", live:false},
+  {name:"ajivesboi", platform:"youtube", url:"https://youtube.com/@ajivesboi", live:true},
+  {name:"ckut32", platform:"twitch", url:"https://twitch.tv/ckut32", live:false},
+  {name:"nero_vi_the_gamer", platform:"twitch", url:"https://twitch.tv/nero_vi_the_gamer", live:true},
+  {name:"slamsum", platform:"twitch", url:"https://twitch.tv/slamsum", live:false},
+  {name:"gmills175", platform:"youtube", url:"https://youtube.com/@gmills175", live:true},
+  {name:"mercysbackk", platform:"twitch", url:"https://twitch.tv/mercysbackk", live:false}
+];
+
+// Empty arrays for other sections you can edit
+const users2=[];
+const users3=[];
+const users4=[];
+
+// Render users into dropdown
+function renderUsers(section){
+  let list = document.getElementById(`userList${section}`);
+  list.innerHTML="";
+  let arr = section==="1"?users1:(section==="2"?users2:(section==="3"?users3:users4));
+  arr.forEach(u=>{
+    let icon=u.platform==="twitch"?"🟪 Twitch":"🔴 YouTube";
+    let dotClass=u.live?"green":"red";
+    list.innerHTML+=`
+      <div class="user-container">
+        <div style="display:flex;align-items:center;">
+          <span class="dot ${dotClass}"></span>
+          <a href="${u.url}" target="_blank">${u.name}</a>
+        </div>
+        <span>${icon}</span>
+      </div>`;
+  });
+}
+
+// Toggle dropdowns
+function toggleCUFL(section){
+  let d=document.getElementById(`cuflDropdown${section}`);
+  let b=document.getElementById(`cuflToggle${section}`);
+  if(d.style.display==="none"){
+    d.style.display="block";
+    renderUsers(section);
+    b.innerText=b.innerText.replace("▼","▲");
+  }else{
+    d.style.display="none";
+    b.innerText=b.innerText.replace("▲","▼");
+  }
+}
+
+// Filter users by search input
+function filterUsers(section){
+  let input = document.getElementById(`searchUser${section}`).value.toLowerCase();
+  let list=document.getElementById(`userList${section}`);
+  list.innerHTML="";
+  let arr = section==="1"?users1:(section==="2"?users2:(section==="3"?users3:users4));
+  arr.forEach(u=>{
+    if(u.name.toLowerCase().includes(input)){
+      let icon=u.platform==="twitch"?"🟪 Twitch":"🔴 YouTube";
+      let dotClass=u.live?"green":"red";
+      list.innerHTML+=`
+        <div class="user-container">
+          <div style="display:flex;align-items:center;">
+            <span class="dot ${dotClass}"></span>
+            <a href="${u.url}" target="_blank">${u.name}</a>
+          </div>
+          <span>${icon}</span>
+        </div>`;
+    }
+  });
+}
+</script>
+
+</body>
+</html>
